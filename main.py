@@ -8,6 +8,10 @@ intents = discord.Intents.default()
 intents.message_content = True
 intents.members = True
 
+@bot.command(name="test123")
+async def test123(ctx):
+    await ctx.send("الكود الجديد وصل يا معلم - الزرقا جاية")
+
 bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
