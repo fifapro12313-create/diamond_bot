@@ -12,37 +12,39 @@ bot = commands.Bot(command_prefix="!", intents=intents)
 
 @bot.event
 async def on_ready():
-    print(f"Logged in as {bot.user} - JEWEL DIAMOND ON")
+    print(f"Logged in as {bot.user}")
 
 @bot.event
 async def on_message(message):
     if message.author.bot:
         return
-    # كل رسالة بتزود XP
     add_xp(message.author.id, message.guild.id, 10)
     await bot.process_commands(message)
 
+@bot.command(name="profiile")
 @bot.command(name="profile")
-@bot.command(name="profie")
 async def profile(ctx):
-    user_data = get_user(ctx.author.id, ctx.guild.id)
-    
-    xp = user_data.get("xp", 0)
-    messages = user_data.get("messages", 0)
+    data = get_user(ctx.author.id, ctx.guild.id)
+    xp = data.get("xp", 0)
+    messages = data.get("messages", 0)
+    balance = data.get("balance", 56440)
+    rep = data.get("rep", 0)
     level = int((xp / 100) ** 0.5) + 1
-    rank = user_data.get("rank", 1)
+    rank = data.get("rank", 1)
 
-    # بيعمل الكارت الازرق بتاعك
+    avatar = ctx.author.display_avatar.url if ctx.author.display_avatar else None
+
     path = create_profile_card(
         user_name=ctx.author.display_name,
         server_name=ctx.guild.name,
         level=level,
         rank=rank,
         messages=messages,
-        xp=xp
+        xp=xp,
+        avatar_url=avatar,
+        balance=balance,
+        rep=rep
     )
-
     await ctx.send(file=discord.File(path))
 
-TOKEN = os.getenv("DISCORD_TOKEN")
-bot.run(TOKEN)
+bot.run(os.getenv("DISCORD_TOKEN"))
