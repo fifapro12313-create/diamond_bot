@@ -1,0 +1,6 @@
+discord.py
+motor
+Pillow
+fastapi
+uvicorn
+pymongo
